@@ -1,0 +1,65 @@
+<section class="login-wrap">
+  <div class="login-card">
+    <p class="eyebrow">Sign Up</p>
+    <h1>Create your account</h1>
+    <form class="login-form" (ngSubmit)="submit()">
+      <label>
+        <span>Full Name</span>
+        <input type="text" name="fullName" [(ngModel)]="fullName" />
+      </label>
+      <label>
+        <span>Username</span>
+        <input type="text" name="username" [(ngModel)]="username" />
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" [(ngModel)]="email" />
+      </label>
+      <label>
+        <span>Password</span>
+        <div class="password-field">
+          <input [type]="showPassword() ? 'text' : 'password'" name="password" [(ngModel)]="password" />
+          <button type="button" class="password-toggle" aria-label="Toggle password visibility" (click)="togglePasswordVisibility()">
+            <svg *ngIf="!showPassword(); else hidePasswordIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1.5 12s3.8-6.5 10.5-6.5S22.5 12 22.5 12s-3.8 6.5-10.5 6.5S1.5 12 1.5 12Z" />
+              <circle cx="12" cy="12" r="3.2" />
+            </svg>
+            <ng-template #hidePasswordIcon>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3l18 18" />
+                <path d="M10.6 5.7A11.6 11.6 0 0 1 12 5.5c6.7 0 10.5 6.5 10.5 6.5a18.4 18.4 0 0 1-4.1 4.9" />
+                <path d="M6.2 6.3A18 18 0 0 0 1.5 12S5.3 18.5 12 18.5c1.8 0 3.4-.5 4.8-1.2" />
+                <path d="M9.9 9.9A3 3 0 0 0 9 12a3 3 0 0 0 4.8 2.4" />
+              </svg>
+            </ng-template>
+          </button>
+        </div>
+      </label>
+      <label>
+        <span>Confirm Password</span>
+        <div class="password-field">
+          <input [type]="showConfirmPassword() ? 'text' : 'password'" name="confirmPassword" [(ngModel)]="confirmPassword" />
+          <button type="button" class="password-toggle" aria-label="Toggle confirm password visibility" (click)="toggleConfirmPasswordVisibility()">
+            <svg *ngIf="!showConfirmPassword(); else hideConfirmPasswordIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1.5 12s3.8-6.5 10.5-6.5S22.5 12 22.5 12s-3.8 6.5-10.5 6.5S1.5 12 1.5 12Z" />
+              <circle cx="12" cy="12" r="3.2" />
+            </svg>
+            <ng-template #hideConfirmPasswordIcon>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3l18 18" />
+                <path d="M10.6 5.7A11.6 11.6 0 0 1 12 5.5c6.7 0 10.5 6.5 10.5 6.5a18.4 18.4 0 0 1-4.1 4.9" />
+                <path d="M6.2 6.3A18 18 0 0 0 1.5 12S5.3 18.5 12 18.5c1.8 0 3.4-.5 4.8-1.2" />
+                <path d="M9.9 9.9A3 3 0 0 0 9 12a3 3 0 0 0 4.8 2.4" />
+              </svg>
+            </ng-template>
+          </button>
+        </div>
+      </label>
+      @if (error()) {
+        <p class="error-text">{{ error() }}</p>
+      }
+      <button type="submit" class="submit-button" [disabled]="submitting()">{{ submitting() ? 'Creating...' : 'Create Account' }}</button>
+    </form>
+    <p class="helper-copy">Already registered? <a routerLink="/login">Sign in</a></p>
+  </div>
+</section>

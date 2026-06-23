@@ -1,0 +1,145 @@
+@if (loading()) {
+  <div class="state-screen">Loading Square Blog...</div>
+} @else if (error()) {
+  <div class="state-screen error">{{ error() }}</div>
+} @else {
+  <section class="hero" [style.background-image]="'linear-gradient(135deg, rgba(18, 31, 44, 0.88), rgba(127, 77, 32, 0.74)), url(' + hero()?.coverImageUrl + ')'">
+    @if (rotatingHeroPosts().length > 1) {
+      <div class="hero-arrows" aria-label="Hero navigation">
+        <button type="button" class="hero-arrow hero-arrow-left" aria-label="Previous story" (click)="previousHeroPost()">←</button>
+        <button type="button" class="hero-arrow hero-arrow-right" aria-label="Next story" (click)="nextHeroPost()">→</button>
+      </div>
+    }
+
+    <div class="hero-copy" [attr.lang]="getLangCode(hero()?.language)">
+      <p class="eyebrow">Home</p>
+      <h1 [class.bangla-text]="isBangla(hero()?.language)">{{ hero()?.title }}</h1>
+      <p class="hero-text" [class.bangla-text]="isBangla(hero()?.language)">{{ hero()?.excerpt }}</p>
+      <div class="hero-meta">
+        <span>{{ hero()?.category }}</span>
+        <span>{{ hero()?.language }}</span>
+        <span>{{ hero()?.readingTime }}</span>
+        <span>{{ hero()?.author }}</span>
+      </div>
+      <div class="hero-stats">
+        <div><strong>{{ home()?.totalPosts }}</strong><span>Stories Live</span></div>
+        <div><strong>{{ home()?.totalViews }}</strong><span>Total Views</span></div>
+        <div><strong>{{ home()?.totalReads }}</strong><span>Total Reads</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Featured</p>
+        <h2>Front-page stories</h2>
+      </div>
+    </div>
+    <div class="featured-grid">
+      @for (post of featured(); track post.slug) {
+        <article class="story-card" [attr.lang]="getLangCode(post.language)">
+          <img [src]="post.coverImageUrl" [alt]="post.title" />
+          <div class="story-copy">
+            <div class="story-tags">
+              <span class="tag">{{ post.category }}</span>
+              <span class="mini-tag language-pill">{{ post.language }}</span>
+            </div>
+            <h3 [class.bangla-text]="isBangla(post.language)">{{ post.title }}</h3>
+            <p [class.bangla-text]="isBangla(post.language)">{{ post.excerpt }}</p>
+            <a class="text-link" [routerLink]="categoryLink(post.category)">Open {{ post.category }}</a>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Sections</p>
+      </div>
+    </div>
+    <div class="category-grid">
+      @for (item of categorySummaries(); track item.category) {
+        <a class="category-card highlight-theme" [routerLink]="categoryLink(item.category)">
+          <div class="category-top">
+            <h3 class="category-title">{{ item.category }}</h3>
+            <span class="posts-count-v2">{{ item.count }} posts</span>
+          </div>
+          <ul class="bullet-list-dark">
+            @for (post of item.topPosts; track post.slug) {
+              <li>
+                <span class="bullet-dot">•</span>
+                <span class="bullet-title">{{ post.title }}</span>
+              </li>
+            }
+          </ul>
+        </a>
+      }
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="panel">
+      <div class="section-head compact split">
+        <div>
+          <p class="eyebrow">Latest</p>
+          <h2>Recent posts</h2>
+        </div>
+        <nav class="filter-bar" aria-label="Category filter">
+          <button type="button" 
+            class="filter-chip" 
+            [class.active]="selectedCategory() === 'All'"
+            (click)="setCategory('All')">All</button>
+          @for (item of categorySummaries(); track item.category) {
+            <button type="button" 
+              class="filter-chip" 
+              [class.active]="selectedCategory() === item.category"
+              (click)="setCategory(item.category)">
+              {{ item.category }}
+            </button>
+          }
+        </nav>
+      </div>
+      <div class="post-list">
+        @for (post of latestPosts(); track post.slug) {
+          <article class="list-card" [attr.lang]="getLangCode(post.language)">
+            <a [routerLink]="postLink(post.slug)" class="image-link">
+              <img [src]="post.coverImageUrl" [alt]="post.title" />
+            </a>
+            <div>
+              <div class="story-meta">
+                <span class="tag">{{ post.category }}</span>
+                <span>{{ post.language }}</span>
+                <span>{{ post.publishedAtUtc | date:'mediumDate' }}</span>
+              </div>
+              <h3 [class.bangla-text]="isBangla(post.language)">
+                <a [routerLink]="postLink(post.slug)" class="title-link">{{ post.title }}</a>
+              </h3>
+              <p class="preview-text" [class.bangla-text]="isBangla(post.language)">{{ previewText(post) }}</p>
+              <a class="text-link" [routerLink]="postLink(post.slug)">Read more</a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+    <aside class="panel sidebar-panel">
+      <p class="eyebrow">Trending</p>
+      <div class="mini-list">
+        @for (post of trending(); track post.slug) {
+          <article [attr.lang]="getLangCode(post.language)">
+            <div class="story-tags">
+              <span class="mini-tag">{{ post.category }}</span>
+              <span class="mini-tag language-pill">{{ post.language }}</span>
+            </div>
+            <h3 [class.bangla-text]="isBangla(post.language)">{{ post.title }}</h3>
+            <p>{{ post.viewCount }} views, {{ post.readCount }} reads</p>
+          </article>
+        }
+      </div>
+    </aside>
+  </section>
+}

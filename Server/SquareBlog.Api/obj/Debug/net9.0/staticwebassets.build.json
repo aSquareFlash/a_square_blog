@@ -1,0 +1,12 @@
+{
+  "Version": 1,
+  "Hash": "SRpbF49nmQG1fEevaP9EHwF+BRDYb7JljloDd9mOads=",
+  "Source": "SquareBlog.Api",
+  "BasePath": "_content/SquareBlog.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [],
+  "Endpoints": []
+}

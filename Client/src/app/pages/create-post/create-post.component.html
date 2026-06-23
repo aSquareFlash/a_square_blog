@@ -1,0 +1,42 @@
+<section class="create-shell">
+  <div class="intro panel">
+    <p class="eyebrow">Create</p>
+    <h1>{{ pageTitle() }}</h1>
+    <p class="copy">{{ pageCopy() }}</p>
+  </div>
+  <div class="panel">
+    <form class="create-form" (ngSubmit)="submitPost()">
+      <label><span>Title</span><input type="text" name="title" [(ngModel)]="draft.title" required /></label>
+      <div class="form-row">
+        <label>
+          <span>Category</span>
+          <select name="category" [(ngModel)]="draft.category">
+            @for (category of categoryTabs; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span>Language</span>
+          <select name="language" [(ngModel)]="draft.language">
+            <option value="English">English</option>
+            <option value="Bangla">Bangla</option>
+          </select>
+        </label>
+      </div>
+      <label><span>Excerpt</span><textarea name="excerpt" rows="3" [(ngModel)]="draft.excerpt" required></textarea></label>
+      <label><span>Content</span><textarea name="content" rows="7" [(ngModel)]="draft.content" required></textarea></label>
+      <div class="form-row">
+        <label><span>Author</span><input type="text" name="author" [(ngModel)]="draft.author" [readOnly]="isAuthorLocked()" required /></label>
+        <label><span>Cover image URL</span><input type="url" name="coverImageUrl" [(ngModel)]="draft.coverImageUrl" required /></label>
+      </div>
+      <div class="toggle-row">
+        <label class="checkbox"><input type="checkbox" name="isFeatured" [(ngModel)]="draft.isFeatured" /><span>Featured</span></label>
+        <label class="checkbox"><input type="checkbox" name="isTrending" [(ngModel)]="draft.isTrending" /><span>Trending</span></label>
+      </div>
+      @if (error()) { <p class="form-status error-text">{{ error() }}</p> }
+      @if (message()) { <p class="form-status success-text">{{ message() }}</p> }
+      <button type="submit" [disabled]="submitting()">{{ submitting() ? (isEditMode() ? 'Updating...' : 'Publishing...') : (isEditMode() ? 'Update Post' : 'Publish Post') }}</button>
+    </form>
+  </div>
+</section>

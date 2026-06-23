@@ -1,0 +1,41 @@
+<section class="login-wrap">
+  <div class="login-card">
+    <p class="eyebrow">Login</p>
+    <h1>Sign in to manage posts</h1>
+    <form class="login-form" (ngSubmit)="submit()">
+      <label>
+        <span>Username or Email</span>
+        <input type="text" name="username" [(ngModel)]="username" />
+      </label>
+      <label>
+        <span>Password</span>
+        <div class="password-field">
+          <input [type]="showPassword() ? 'text' : 'password'" name="password" [(ngModel)]="password" />
+          <button
+            type="button"
+            class="password-toggle"
+            [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+            (click)="togglePasswordVisibility()">
+            <svg *ngIf="!showPassword(); else hideIcon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M1.5 12s3.8-6.5 10.5-6.5S22.5 12 22.5 12s-3.8 6.5-10.5 6.5S1.5 12 1.5 12Z" />
+              <circle cx="12" cy="12" r="3.2" />
+            </svg>
+            <ng-template #hideIcon>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3l18 18" />
+                <path d="M10.6 5.7A11.6 11.6 0 0 1 12 5.5c6.7 0 10.5 6.5 10.5 6.5a18.4 18.4 0 0 1-4.1 4.9" />
+                <path d="M6.2 6.3A18 18 0 0 0 1.5 12S5.3 18.5 12 18.5c1.8 0 3.4-.5 4.8-1.2" />
+                <path d="M9.9 9.9A3 3 0 0 0 9 12a3 3 0 0 0 4.8 2.4" />
+              </svg>
+            </ng-template>
+          </button>
+        </div>
+      </label>
+      @if (error()) {
+        <p class="error-text">{{ error() }}</p>
+      }
+      <button type="submit" class="submit-button" [disabled]="submitting()">{{ submitting() ? 'Signing in...' : 'Login' }}</button>
+    </form>
+    <p class="helper-copy">New user? <a routerLink="/signup">Create an account</a></p>
+  </div>
+</section>

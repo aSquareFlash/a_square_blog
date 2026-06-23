@@ -1,0 +1,6 @@
+@SquareBlog.Api_HostAddress = http://localhost:5145
+
+GET {{SquareBlog.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

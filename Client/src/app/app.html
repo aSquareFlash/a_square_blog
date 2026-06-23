@@ -1,0 +1,63 @@
+<div class="app-shell" [class.sidebar-active]="sidebarOpen()">
+  <header class="app-header">
+    <div class="header-left">
+      <button
+        type="button"
+        class="sidebar-toggle"
+        [class.open]="sidebarOpen()"
+        [attr.aria-expanded]="sidebarOpen()"
+        aria-controls="app-sidebar"
+        (click)="toggleSidebar()">
+        <span class="toggle-icon">
+          @if (sidebarOpen()) { ✕ } @else { ☰ }
+        </span>
+      </button>
+    </div>
+
+    <div class="header-center">
+      <a routerLink="/" class="logo">
+        <span class="logo-box">A<sup>2</sup></span>
+        <span class="logo-text">ASquare Blog</span>
+      </a>
+    </div>
+
+    <div class="header-right">
+      @if (isLoggedIn()) {
+        <span class="user-peek">{{ username() }}</span>
+        <button type="button" class="btn-logout" (click)="logout()">Sign Out</button>
+      } @else {
+        <a routerLink="/login" class="nav-minimal">Sign In</a>
+        <a routerLink="/signup" class="btn-primary-header">Register</a>
+      }
+    </div>
+  </header>
+
+  @if (sidebarOpen()) {
+    <div class="sidebar-backdrop" (click)="toggleSidebar()"></div>
+  }
+
+  <aside id="app-sidebar" class="sidebar" [class.is-collapsed]="!sidebarOpen()">
+    <nav class="nav-group">
+      <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active-link" (click)="sidebarOpen.set(false)">Home</a>
+      <a routerLink="/create" routerLinkActive="active-link" (click)="sidebarOpen.set(false)">Create Post</a>
+      @if (isLoggedIn()) {
+        <a [routerLink]="personalPageLink" routerLinkActive="active-link" (click)="sidebarOpen.set(false)">My Page</a>
+      }
+    </nav>
+
+    <div class="section-block">
+      <p class="mini-title">Sections</p>
+      <nav class="nav-group section-nav">
+        @for (item of sectionLinks; track item.path) {
+          <a [routerLink]="item.path" routerLinkActive="active-link" (click)="sidebarOpen.set(false)">{{ item.label }}</a>
+        }
+      </nav>
+    </div>
+  </aside>
+
+  <main class="content-area">
+    <div class="content-container">
+      <router-outlet />
+    </div>
+  </main>
+</div>

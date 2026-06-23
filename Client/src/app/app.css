@@ -1,0 +1,272 @@
+:host {
+  color: #e0e0e0;
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #0c0d10; /* Deep Charcoal/Black */
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header Styles */
+.app-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: #14161a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.header-left, .header-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.header-right {
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.header-center {
+  display: flex;
+  justify-content: center;
+}
+
+/* Sidebar Toggle (Hamburger/X) */
+.sidebar-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  margin-right: 15px;
+  border-radius: 8px; /* Added border-radius */
+  transition: background 0.2s;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.toggle-icon {
+  font-size: 24px;
+  color: #fff;
+}
+
+/* Logo Styles */
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: 8px;
+}
+
+.logo-box {
+  background: #cfaa6f; /* Golden accent */
+  color: #000;
+  padding: 4px 10px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  border-radius: 6px; /* Added border-radius */
+}
+
+.logo-box sup {
+  font-size: 0.8rem;
+  top: -0.4em;
+}
+
+.logo-text {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* Auth Buttons */
+.nav-minimal {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  border-radius: 8px; /* Added border-radius */
+}
+
+.nav-minimal:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.btn-primary-header {
+  background: #cfaa6f;
+  color: #000;
+  text-decoration: none;
+  padding: 8px 18px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  border-radius: 8px; /* Added border-radius */
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-primary-header:hover {
+  background: #e2bd85;
+  transform: translateY(-1px);
+}
+
+.btn-minimal {
+  background: none;
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 8px; /* Added border-radius */
+}
+
+.btn-minimal:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.btn-logout {
+  background: #a62b2b;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.btn-logout:hover {
+  background: #c23b3b;
+  transform: translateY(-1px);
+}
+
+.user-peek {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #cfaa6f;
+}
+
+/* Sidebar (Overlay Drawer) */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  background: #14161a;
+  z-index: 1100;
+  box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 20px;
+  overflow-y: auto;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+
+.sidebar:not(.is-collapsed) {
+  transform: translateX(0);
+}
+
+
+.sidebar-backdrop {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1050;
+  backdrop-filter: blur(4px);
+}
+
+/* Sidebar Nav */
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-group a {
+  padding: 12px 15px;
+  text-decoration: none;
+  color: #b0b0b0;
+  font-weight: 600;
+  border-radius: 10px; /* Added border-radius */
+  transition: all 0.2s;
+}
+
+.nav-group a:hover {
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+}
+
+.nav-group a.active-link {
+  color: #cfaa6f;
+  background: rgba(207, 170, 111, 0.1);
+  border-left: 3px solid #cfaa6f;
+  padding-left: 12px;
+}
+
+.section-block {
+  margin-top: 30px;
+}
+
+.mini-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  padding-left: 15px;
+}
+
+/* Content Area */
+.content-area {
+  margin-top: 60px;
+  padding: 40px 0;
+  flex: 1;
+}
+
+.content-container {
+  margin: 0 auto;
+  padding: 0 15%; /* Keeps 15% blank space on each side as requested before */
+}
+
+/* CSS Global rounding for all buttons */
+button, input[type="submit"], .tag, .mini-tag {
+  border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .logo-text {
+    display: none;
+  }
+
+  .content-container {
+    padding: 0 20px;
+  }
+}

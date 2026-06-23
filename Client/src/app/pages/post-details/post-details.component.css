@@ -1,0 +1,102 @@
+:host { display: block; }
+
+.post-shell { display: grid; gap: 32px; padding: 0 0 60px; }
+
+.back-link { 
+  color: #cfaa6f; 
+  font-family: inherit; 
+  font-weight: 700; 
+  text-decoration: none; 
+  text-transform: uppercase; 
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s;
+}
+.back-link:hover { opacity: 0.8; }
+
+.post-hero, .content-card, .metrics-card { 
+  background: #14161a; 
+  border: 1px solid rgba(255,255,255,0.06); 
+  border-radius: 20px; 
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4); 
+}
+
+.post-hero { 
+  display: grid; 
+  gap: 32px; 
+  grid-template-columns: minmax(0,1.4fr) minmax(280px,.8fr); 
+  overflow: hidden; 
+  padding: 40px; 
+}
+
+.hero-copy { display: grid; gap: 20px; }
+
+.meta-row, .author-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.meta-row span, .author-row span { 
+  align-items: center; 
+  background: rgba(255,255,255,0.05); 
+  border: 1px solid rgba(255,255,255,0.1); 
+  border-radius: 6px; 
+  color: #888; 
+  display: inline-flex; 
+  font-size: .85rem; 
+  padding: 6px 14px; 
+}
+
+.tag { 
+  background: rgba(207, 170, 111, 0.15) !important; 
+  color: #cfaa6f !important; 
+  border-color: rgba(207, 170, 111, 0.3) !important;
+  font-weight: 700; 
+  text-transform: uppercase; 
+}
+
+h1 { 
+  color: #fff; 
+  font-family: "Palatino Linotype", Georgia, serif; 
+  font-size: clamp(2.4rem, 5vw, 4.2rem); 
+  line-height: 1.15; 
+  margin: 0; 
+}
+
+.bangla-text { font-family: "Nirmala UI", "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+
+.excerpt { 
+  color: #aaa; 
+  font-size: 1.2rem;
+  line-height: 1.6; 
+  margin: 0; 
+  white-space: pre-wrap; 
+}
+
+.content-text { 
+  color: #e0e0e0; 
+  font-size: 1.15rem;
+  line-height: 1.8; 
+  margin: 0; 
+  white-space: pre-wrap; 
+}
+
+.post-hero img { 
+  aspect-ratio: 16 / 12; 
+  border-radius: 12px; 
+  height: 100%; 
+  object-fit: cover; 
+  width: 100%; 
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.content-card { padding: 48px; }
+
+.eyebrow { color: #cfaa6f; font-size: .85rem; font-weight: 800; letter-spacing: .25em; margin: 0; text-transform: uppercase; }
+
+.state-screen { min-height: 60vh; font-size: 1.4rem; color: #666; display: flex; align-items: center; justify-content: center; }
+
+@media (max-width:960px){ 
+  .post-hero { grid-template-columns: 1fr; padding: 24px; } 
+  .content-card { padding: 24px; }
+}

@@ -1,0 +1,83 @@
+@if (loading()) {
+  <div class="state-screen">Loading {{ title() }} section...</div>
+} @else if (error()) {
+  <div class="state-screen error">{{ error() }}</div>
+} @else {
+  <section class="section-hero panel" [attr.lang]="getLangCode(featuredPost()?.language)">
+    <div>
+      <p class="eyebrow">{{ category() }}</p>
+      <h1 [class.bangla-text]="isBangla(featuredPost()?.language)">{{ featuredPost()?.title ?? title() }}</h1>
+      <p class="copy" [class.bangla-text]="isBangla(featuredPost()?.language)">{{ featuredPost()?.excerpt ?? description() }}</p>
+      <div class="meta-row" *ngIf="featuredPost() as post">
+        <span>{{ post.language }}</span>
+        <span>{{ post.author }}</span>
+        <span>{{ post.readingTime }}</span>
+      </div>
+    </div>
+    <div class="summary-card">
+      <strong>{{ posts().length }}</strong>
+      <span>Total posts in {{ category() }}</span>
+      <a [routerLink]="'/create'">Create a new {{ category() }} post</a>
+    </div>
+  </section>
+  <section class="content-grid">
+    <div class="panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Feed</p>
+          <h2>{{ title() }} page</h2>
+        </div>
+        <p>{{ description() }}</p>
+      </div>
+      <div class="post-list">
+        @for (post of posts(); track post.slug) {
+          <article class="list-card" [attr.lang]="getLangCode(post.language)">
+            <a [routerLink]="postLink(post.slug)" class="image-link">
+              <img [src]="post.coverImageUrl" [alt]="post.title" />
+            </a>
+            <div>
+              <div class="meta-row top-gap">
+                <span class="tag">{{ post.category }}</span>
+                <span>{{ post.language }}</span>
+                <span>{{ post.publishedAtUtc | date:'mediumDate' }}</span>
+              </div>
+              <h3 [class.bangla-text]="isBangla(post.language)">
+                <a [routerLink]="postLink(post.slug)" class="title-link">{{ post.title }}</a>
+              </h3>
+              <p class="preview-text" [class.bangla-text]="isBangla(post.language)">{{ previewText(post) }}</p>
+              <a [routerLink]="postLink(post.slug)" class="read-more-link">Read more</a>
+              <div class="meta-row">
+                <span>{{ post.author }}</span>
+                <span>{{ post.viewCount }} views</span>
+                <span>{{ post.readingTime }}</span>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <h3>No posts yet</h3>
+            <p>This section is ready. Use the create page to add the first post.</p>
+          </div>
+        }
+      </div>
+    </div>
+    <aside class="panel">
+      <p class="eyebrow">Trending</p>
+      <h2>Popular inside {{ category() }}</h2>
+      <div class="mini-list">
+        @for (post of trendingPosts(); track post.slug) {
+          <article [attr.lang]="getLangCode(post.language)">
+            <span class="tag">{{ post.language }}</span>
+            <h3 [class.bangla-text]="isBangla(post.language)">{{ post.title }}</h3>
+            <p>{{ post.viewCount }} views</p>
+          </article>
+        } @empty {
+          <article>
+            <h3>Nothing trending yet</h3>
+            <p>Featured or trending posts will show here once added.</p>
+          </article>
+        }
+      </div>
+    </aside>
+  </section>
+}

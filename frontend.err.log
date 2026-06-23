@@ -1,0 +1,74 @@
+[1m[33m
+Warning: This is a simple server for use in testing or debugging Angular applications
+locally. It hasn't been reviewed for security issues.
+
+Binding this server to an open connection can result in compromising your application or
+computer. Using a different host than the one passed to the "--host" flag might result in
+websocket connection issues.
+    [39m[22m
+[1m[33m[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be replaced with the '.' operator.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/sections/shared/section-feed.component.html:6:79:
+[37m      6 │ ...on-hero panel" [attr.lang]="getLangCode(featuredPost()?.[32mlanguage[37m)">
+        ╵                                                            [32m~~~~~~~~[0m
+
+  Warning occurs in the template of component SectionFeedComponent.
+
+    src/app/pages/sections/shared/section-feed.component.ts:9:15:
+[37m      9 │   templateUrl: [32m'./section-feed.component.html'[37m,
+        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be replaced with the '.' operator.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/sections/shared/section-feed.component.html:9:56:
+[37m      9 │ ...]="isBangla(featuredPost()?.[32mlanguage[37m)">{{ featuredPost()?.title ...
+        ╵                                [32m~~~~~~~~[0m
+
+  Warning occurs in the template of component SectionFeedComponent.
+
+    src/app/pages/sections/shared/section-feed.component.ts:9:15:
+[37m      9 │   templateUrl: [32m'./section-feed.component.html'[37m,
+        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be replaced with the '.' operator.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/sections/shared/section-feed.component.html:9:86:
+[37m      9 │ ...turedPost()?.language)">{{ featuredPost()?.[32mtitle[37m ?? title() }}</h1>
+        ╵                                               [32m~~~~~[0m
+
+  Warning occurs in the template of component SectionFeedComponent.
+
+    src/app/pages/sections/shared/section-feed.component.ts:9:15:
+[37m      9 │   templateUrl: [32m'./section-feed.component.html'[37m,
+        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be replaced with the '.' operator.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/sections/shared/section-feed.component.html:10:68:
+[37m      10 │ ...]="isBangla(featuredPost()?.[32mlanguage[37m)">{{ featuredPost()?.excer...
+         ╵                                [32m~~~~~~~~[0m
+
+  Warning occurs in the template of component SectionFeedComponent.
+
+    src/app/pages/sections/shared/section-feed.component.ts:9:15:
+[37m      9 │   templateUrl: [32m'./section-feed.component.html'[37m,
+        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be replaced with the '.' operator.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/pages/sections/shared/section-feed.component.html:10:98:
+[37m      10 │ ...t()?.language)">{{ featuredPost()?.[32mexcerpt[37m ?? description() }}</p>
+         ╵                                       [32m~~~~~~~[0m
+
+  Warning occurs in the template of component SectionFeedComponent.
+
+    src/app/pages/sections/shared/section-feed.component.ts:9:15:
+[37m      9 │   templateUrl: [32m'./section-feed.component.html'[37m,
+        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+[39m[22m
+^C^C

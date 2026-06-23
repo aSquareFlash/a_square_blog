@@ -1,0 +1,54 @@
+:host { display: block; }
+.my-posts-shell { display: grid; gap: 32px; padding-bottom: 60px; }
+.panel, .list-card, .empty-state { 
+  background: #14161a; 
+  border: 1px solid rgba(255,255,255,0.06); 
+  border-radius: 20px; 
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5); 
+}
+.panel { padding: 32px; }
+.eyebrow { color: #cfaa6f; font-size: .85rem; font-weight: 800; letter-spacing: .25em; margin: 0 0 16px; text-transform: uppercase; }
+h1, h2, h3 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0; }
+.copy, .card-copy p, .empty-state p { color: rgba(255,255,255,0.7); line-height: 1.7; margin: 0; }
+.section-head { margin-bottom: 24px; }
+.header-split { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.btn-primary { 
+  background: #cfaa6f; 
+  color: #000 !important; 
+  padding: 12px 24px; 
+  border-radius: 10px; 
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary:hover { background: #e2bd85; transform: translateY(-2px); }
+
+.create-link, .text-link, .title-link { color: #cfaa6f; font-weight: 700; text-decoration: none; text-transform: uppercase; font-size: 0.9rem; }
+.title-link { text-transform: none; font-size: 1.4rem; transition: color 0.2s; }
+.title-link:hover { color: #fff; text-decoration: none; }
+.strong-link { border: 1px solid rgba(207, 170, 111, 0.4); padding: 6px 16px; border-radius: 8px; transition: all 0.2s; }
+.strong-link:hover { background: rgba(207, 170, 111, 0.1); border-color: #cfaa6f; }
+.list-card { 
+  display: grid; 
+  grid-template-columns: 280px minmax(0,1fr); 
+  overflow: hidden; 
+  transition: all 0.3s ease;
+  position: relative;
+}
+.list-card:hover { transform: translateY(-4px); border-color: #cfaa6f; }
+.image-link { display: block; height: 100%; border-right: 1px solid rgba(255,255,255,0.05); }
+.list-card img { display: block; height: 100%; width: 100%; object-fit: cover; }
+.card-copy { padding: 24px; display: grid; gap: 16px; }
+.meta-row, .action-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.meta-row span { 
+  background: rgba(255,255,255,0.05); 
+  border: 1px solid rgba(255,255,255,0.1); 
+  border-radius: 6px; 
+  color: #888; 
+  font-size: .84rem; 
+  padding: 6px 12px; 
+}
+.tag { background: rgba(207, 170, 111, 0.15) !important; color: #cfaa6f !important; }
+.empty-state { padding: 40px; text-align: center; }

@@ -1,0 +1,56 @@
+@if (loading()) {
+  <div class="state-screen">Loading your posts...</div>
+} @else if (error()) {
+  <div class="state-screen error">{{ error() }}</div>
+} @else {
+  <section class="my-posts-shell">
+    <div class="panel intro-panel header-split">
+      <div>
+        <p class="eyebrow">My Page</p>
+        <h1>{{ username() }}'s posts</h1>
+        <p class="copy">Ei page-e nijer shob post dekhte, open korte, ar edit korte parbe.</p>
+      </div>
+      <a routerLink="/create" class="create-link btn-primary">Write new post</a>
+    </div>
+
+    <div class="panel">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Library</p>
+          <h2>{{ myPosts().length }} posts</h2>
+        </div>
+      </div>
+
+      <div class="post-list">
+        @for (post of myPosts(); track post.slug) {
+          <article class="list-card">
+            <a [routerLink]="postLink(post.slug)" class="image-link">
+              <img [src]="post.coverImageUrl" [alt]="post.title" />
+            </a>
+            <div class="card-copy">
+              <div class="meta-row">
+                <span class="tag">{{ post.category }}</span>
+                <span>{{ post.language }}</span>
+                <span>{{ post.publishedAtUtc | date:'mediumDate' }}</span>
+                <span>{{ post.readingTime }}</span>
+              </div>
+              <h3 [class.bangla-text]="isBangla(post.language)">
+                <a [routerLink]="postLink(post.slug)" class="title-link">{{ post.title }}</a>
+              </h3>
+              <p [class.bangla-text]="isBangla(post.language)">{{ post.excerpt }}</p>
+              <div class="action-row">
+                <a [routerLink]="postLink(post.slug)" class="text-link strong-link">Open</a>
+                <a [routerLink]="editLink(post.slug)" class="text-link strong-link">Edit</a>
+              </div>
+            </div>
+          </article>
+        } @empty {
+          <div class="empty-state">
+            <h3>No posts yet</h3>
+            <p>Tumi ekhono kono post publish koro nai. Create page theke first post add korte paro.</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+}

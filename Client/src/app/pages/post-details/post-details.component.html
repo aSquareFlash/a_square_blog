@@ -1,0 +1,36 @@
+@if (loading()) {
+  <div class="state-screen">Loading post...</div>
+} @else if (error()) {
+  <div class="state-screen error">{{ error() }}</div>
+} @else {
+  @if (post(); as article) {
+    <article class="post-shell" [attr.lang]="getLangCode(article.language)">
+      <a [routerLink]="categoryLink(article.category)" class="back-link">Back to {{ article.category }}</a>
+
+      <header class="post-hero">
+        <div class="hero-copy">
+          <div class="meta-row">
+            <span class="tag">{{ article.category }}</span>
+            <span>{{ article.language }}</span>
+            <span>{{ article.publishedAtUtc | date:'mediumDate' }}</span>
+            <span>{{ article.readingTime }}</span>
+          </div>
+          <h1 [class.bangla-text]="isBangla(article.language)">{{ article.title }}</h1>
+          <p class="excerpt" [class.bangla-text]="isBangla(article.language)">{{ article.excerpt }}</p>
+          <div class="author-row">
+            <span>By {{ article.author }}</span>
+            <span>{{ article.viewCount }} views</span>
+            <span>{{ article.readCount }} reads</span>
+          </div>
+        </div>
+
+        <img [src]="article.coverImageUrl" [alt]="article.title" />
+      </header>
+
+      <section class="content-card">
+        <p class="content-text" [class.bangla-text]="isBangla(article.language)">{{ article.content }}</p>
+      </section>
+
+    </article>
+  }
+}
