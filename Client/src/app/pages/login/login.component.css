@@ -1,10 +1,16 @@
 :host { display: block; }
 
 .login-wrap { 
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
   display: grid; 
-  min-height: calc(100vh - 100px); 
   place-items: center; 
-  padding: 40px 0;
+  padding: 28px 20px;
+  overflow: hidden;
 }
 
 .login-card { 
@@ -13,8 +19,13 @@
   border-radius: 24px; 
   box-shadow: 0 10px 40px rgba(0,0,0,0.5); 
   max-width: 480px; 
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 40px; 
   width: 100%; 
+  scrollbar-width: thin;
+  scrollbar-color: rgba(207, 170, 111, 0.4) transparent;
 }
 
 .eyebrow { 
