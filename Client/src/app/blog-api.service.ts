@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { BlogPost, CreateBlogPostRequest, HomeResponse, PostMetric } from './models';
+import { BlogPost, CreateBlogPostRequest, HomeResponse, PostMetric, UploadSignatureResponse } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class BlogApiService {
@@ -45,5 +45,9 @@ export class BlogApiService {
 
   deletePost(id: string): Observable<void> {
     return this.http.delete<void>(`/api/posts/${encodeURIComponent(id)}`);
+  }
+
+  getUploadSignature(): Observable<UploadSignatureResponse> {
+    return this.http.post<UploadSignatureResponse>('/api/upload/signature', {});
   }
 }

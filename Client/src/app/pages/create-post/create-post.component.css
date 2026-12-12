@@ -19,9 +19,44 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; font-size: 2
 
 .copy { color: rgba(255,255,255,0.7); line-height: 1.7; margin: 0 0 32px; font-size: 1.05rem; }
 
-.create-form, .create-form label { display: grid; gap: 12px; }
+.create-form, .create-form label, .upload-field { display: grid; gap: 12px; }
 
-.create-form label { color: #aaa; font-weight: 600; font-size: 0.9rem; }
+.create-form label, .upload-field { color: #aaa; font-weight: 600; font-size: 0.9rem; }
+
+.upload-controls { display: flex; gap: 10px; align-items: stretch; }
+.upload-controls input[type="url"] { flex: 1; min-width: 0; }
+.upload-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  background: rgba(207, 170, 111, 0.14);
+  border: 1px solid rgba(207, 170, 111, 0.45);
+  border-radius: 12px;
+  color: #cfaa6f !important;
+  cursor: pointer;
+  font-size: 0.85rem !important;
+  font-weight: 700;
+  padding: 0 16px;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+.upload-btn:hover { background: rgba(207, 170, 111, 0.24); border-color: #cfaa6f; }
+.upload-btn.disabled { opacity: 0.55; cursor: wait; }
+
+.cover-preview { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); max-height: 180px; }
+.cover-preview img { width: 100%; height: 170px; object-fit: cover; display: block; }
+.remove-preview {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  margin: 0;
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  border-radius: 8px;
+}
+.remove-preview:hover { background: rgba(166, 43, 43, 0.9); transform: none; }
 
 .create-form input, .create-form select, .create-form textarea { 
   background: rgba(255,255,255,0.03); 

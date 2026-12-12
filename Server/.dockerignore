@@ -1,0 +1,5 @@
+**/bin/
+**/obj/
+**/build-verify/
+**/appsettings.Local.json
+**/.env*

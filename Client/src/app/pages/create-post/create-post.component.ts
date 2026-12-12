@@ -3,6 +3,7 @@ import { Component, inject, signal } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
 import { BlogApiService } from '../../blog-api.service';
 import { BlogPost, CreateBlogPostRequest } from '../../models';
 import { AuthService } from '../../services/auth.service';
@@ -22,6 +23,7 @@ export class CreatePostComponent {
   private readonly auth = inject(AuthService);
 
   protected readonly submitting = signal(false);
+  protected readonly uploadingImage = signal(false);
   protected readonly error = signal('');
   protected readonly message = signal('');
   protected readonly categoryTabs = ['Tech', 'Car', 'Sports', 'Geography', 'Politics', 'Economy'];
@@ -107,6 +109,56 @@ export class CreatePostComponent {
   }
 
   protected readonly isAuthorLocked = (): boolean => !!this.auth.username();
+
+  protected async onCoverImageSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement | null;
+    const file = input?.files?.[0];
+    if (!file) {
+      return;
+    }
+
+    this.error.set('');
+    this.uploadingImage.set(true);
+
+    try {
+      const signature = await firstValueFrom(this.api.getUploadSignature());
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('api_key', signature.apiKey);
+      formData.append('timestamp', String(signature.timestamp));
+      formData.append('folder', signature.folder);
+      formData.append('signature', signature.signature);
+
+      const response = await fetch(`https://api.cloudinary.com/v1_1/${signature.cloudName}/image/upload`, {
+        method: 'POST',
+        body: formData
+      });
+      const result = await response.json() as { secure_url?: string; error?: { message?: string } };
+
+      if (!response.ok || !result.secure_url) {
+        throw new Error(result.error?.message || 'Cloudinary image upload failed.');
+      }
+
+      this.draft.coverImageUrl = result.secure_url;
+    } catch (error) {
+      if (error instanceof HttpErrorResponse) {
+        this.error.set(this.buildErrorMessage(error));
+      } else if (error instanceof Error) {
+        this.error.set(error.message);
+      } else {
+        this.error.set('Image upload failed.');
+      }
+    } finally {
+      this.uploadingImage.set(false);
+      if (input) {
+        input.value = '';
+      }
+    }
+  }
+
+  protected clearCoverImage(): void {
+    this.draft.coverImageUrl = '';
+  }
 
   private loadPost(slug: string): void {
     this.api.getPost(slug).subscribe({

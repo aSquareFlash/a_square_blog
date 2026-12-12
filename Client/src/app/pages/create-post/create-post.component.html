@@ -28,7 +28,22 @@
       <label><span>Content</span><textarea name="content" rows="7" [(ngModel)]="draft.content" required></textarea></label>
       <div class="form-row">
         <label><span>Author</span><input type="text" name="author" [(ngModel)]="draft.author" [readOnly]="isAuthorLocked()" required /></label>
-        <label><span>Cover image URL</span><input type="url" name="coverImageUrl" [(ngModel)]="draft.coverImageUrl" required /></label>
+        <div class="upload-field">
+          <span>Cover image (Upload or URL)</span>
+          <div class="upload-controls">
+            <input type="url" name="coverImageUrl" [(ngModel)]="draft.coverImageUrl" placeholder="https://res.cloudinary.com/..." required />
+            <label class="upload-btn" [class.disabled]="uploadingImage()">
+              {{ uploadingImage() ? 'Uploading...' : 'Upload Image' }}
+              <input type="file" accept="image/*" (change)="onCoverImageSelected($event)" [disabled]="uploadingImage()" hidden />
+            </label>
+          </div>
+          @if (draft.coverImageUrl) {
+            <div class="cover-preview">
+              <img [src]="draft.coverImageUrl" alt="Cover preview" />
+              <button type="button" class="remove-preview" (click)="clearCoverImage()">Remove</button>
+            </div>
+          }
+        </div>
       </div>
       <div class="toggle-row">
         <label class="checkbox"><input type="checkbox" name="isFeatured" [(ngModel)]="draft.isFeatured" /><span>Featured</span></label>
@@ -36,7 +51,7 @@
       </div>
       @if (error()) { <p class="form-status error-text">{{ error() }}</p> }
       @if (message()) { <p class="form-status success-text">{{ message() }}</p> }
-      <button type="submit" [disabled]="submitting()">{{ submitting() ? (isEditMode() ? 'Updating...' : 'Publishing...') : (isEditMode() ? 'Update Post' : 'Publish Post') }}</button>
+      <button type="submit" [disabled]="submitting() || uploadingImage()">{{ submitting() ? (isEditMode() ? 'Updating...' : 'Publishing...') : (isEditMode() ? 'Update Post' : 'Publish Post') }}</button>
     </form>
   </div>
 </section>

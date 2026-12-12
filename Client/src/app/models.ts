@@ -82,3 +82,11 @@ export interface RegisterUserRequest {
   password: string;
   role: AuthRole;
 }
+
+export interface UploadSignatureResponse {
+  cloudName: string;
+  apiKey: string;
+  timestamp: number;
+  folder: string;
+  signature: string;
+}

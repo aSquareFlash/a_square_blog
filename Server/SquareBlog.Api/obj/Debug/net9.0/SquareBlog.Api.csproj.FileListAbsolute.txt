@@ -125,4 +125,5 @@ D:\a_square_blog\Server\SquareBlog.Api\build-verify-rbac\SharpCompress.dll
 D:\a_square_blog\Server\SquareBlog.Api\build-verify-rbac\Snappier.dll
 D:\a_square_blog\Server\SquareBlog.Api\build-verify-rbac\System.IdentityModel.Tokens.Jwt.dll
 D:\a_square_blog\Server\SquareBlog.Api\build-verify-rbac\ZstdSharp.dll
-D:\a_square_blog\Server\SquareBlog.Api\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
+D:\a_square_blog\Server\SquareBlog.Api\bin\Debug\net9.0\appsettings.Local.example.json
+D:\a_square_blog\Server\SquareBlog.Api\bin\Debug\net9.0\appsettings.Local.json
