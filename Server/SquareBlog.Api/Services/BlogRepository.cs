@@ -118,7 +118,7 @@ public class BlogRepository
         return post;
     }
 
-    public async Task<UpdatePostResult> UpdateAsync(string id, CreatePostRequest request, string author)
+    public async Task<UpdatePostResult> UpdateAsync(string id, CreatePostRequest request, string author, bool canManageAll = false)
     {
         var existing = await _posts.Find(post => post.Id == id).FirstOrDefaultAsync();
         if (existing is null)
@@ -126,7 +126,7 @@ public class BlogRepository
             return UpdatePostResult.NotFound;
         }
 
-        if (!string.Equals(existing.Author, author, StringComparison.OrdinalIgnoreCase))
+        if (!canManageAll && !string.Equals(existing.Author, author, StringComparison.OrdinalIgnoreCase))
         {
             return UpdatePostResult.Forbidden;
         }
@@ -149,7 +149,7 @@ public class BlogRepository
         return result.MatchedCount > 0 ? UpdatePostResult.Updated : UpdatePostResult.NotFound;
     }
 
-    public async Task<DeletePostResult> DeleteAsync(string id, string author)
+    public async Task<DeletePostResult> DeleteAsync(string id, string author, bool canManageAll = false)
     {
         var existing = await _posts.Find(post => post.Id == id).FirstOrDefaultAsync();
         if (existing is null)
@@ -157,7 +157,7 @@ public class BlogRepository
             return DeletePostResult.NotFound;
         }
 
-        if (!string.Equals(existing.Author, author, StringComparison.OrdinalIgnoreCase))
+        if (!canManageAll && !string.Equals(existing.Author, author, StringComparison.OrdinalIgnoreCase))
         {
             return DeletePostResult.Forbidden;
         }

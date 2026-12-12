@@ -1,6 +1,7 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using SquareBlog.Api.Models;
 using SquareBlog.Api.Options;
 using SquareBlog.Api.Services;
 
@@ -34,7 +35,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ClockSkew = TimeSpan.FromMinutes(1)
         };
     });
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("CanWritePosts", policy => policy.RequireRole(AppRoles.Writers));
+    options.AddPolicy("CanModeratePosts", policy => policy.RequireRole(AppRoles.Admin));
+});
 builder.Services.AddControllers();
 builder.Services.AddCors(options =>
 {

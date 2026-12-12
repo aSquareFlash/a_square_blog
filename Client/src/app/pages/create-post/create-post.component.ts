@@ -29,7 +29,7 @@ export class CreatePostComponent {
   protected readonly isEditMode = signal(false);
   protected readonly editingPost = signal<BlogPost | null>(null);
   protected readonly pageTitle = signal('Write a new post');
-  protected readonly pageCopy = signal('Ei page-ta shudhu create korar jonno. Home page ekhon completely alada thakbe.');
+  protected readonly pageCopy = signal('Editors can publish posts here. Admins can also use it for moderation edits.');
 
   constructor() {
     const username = this.auth.username();
@@ -40,8 +40,8 @@ export class CreatePostComponent {
     const slug = this.route.snapshot.paramMap.get('slug');
     if (slug) {
       this.isEditMode.set(true);
-      this.pageTitle.set('Edit your post');
-      this.pageCopy.set('Ei page theke nijer published post update korte parbe.');
+      this.pageTitle.set(this.auth.canModeratePosts() ? 'Moderate post' : 'Edit your post');
+      this.pageCopy.set(this.auth.canModeratePosts() ? 'Admin role can update any published post.' : 'Editors can update only their own published posts.');
       this.loadPost(slug);
     }
   }
@@ -139,7 +139,8 @@ export class CreatePostComponent {
   }
 
   private canManagePost(post: BlogPost): boolean {
-    return post.author.trim().toLowerCase() === this.auth.username().trim().toLowerCase();
+    return this.auth.canModeratePosts()
+      || post.author.trim().toLowerCase() === this.auth.username().trim().toLowerCase();
   }
 
   private buildErrorMessage(error: HttpErrorResponse, isEdit = false): string {

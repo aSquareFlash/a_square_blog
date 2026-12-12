@@ -1,3 +1,5 @@
+export type AuthRole = 'Admin' | 'Editor' | 'Viewer';
+
 export interface BlogPost {
   id?: string;
   title: string;
@@ -59,6 +61,7 @@ export interface AuthUser {
   username: string;
   email: string;
   fullName: string;
+  role: AuthRole;
   createdAtUtc: string;
 }
 
@@ -77,4 +80,5 @@ export interface RegisterUserRequest {
   email: string;
   fullName: string;
   password: string;
+  role: AuthRole;
 }

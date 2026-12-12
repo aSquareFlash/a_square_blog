@@ -42,4 +42,8 @@ export class BlogApiService {
   updatePost(id: string, payload: CreateBlogPostRequest): Observable<void> {
     return this.http.put<void>(`/api/posts/${encodeURIComponent(id)}`, payload);
   }
+
+  deletePost(id: string): Observable<void> {
+    return this.http.delete<void>(`/api/posts/${encodeURIComponent(id)}`);
+  }
 }

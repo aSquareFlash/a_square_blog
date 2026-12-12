@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './auth.guard';
+import { roleGuard } from './role.guard';
 import { CreatePostComponent } from './pages/create-post/create-post.component';
 import { HomeComponent } from './pages/home/home.component';
 import { LoginComponent } from './pages/login/login.component';
@@ -17,8 +18,8 @@ export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'login', component: LoginComponent },
   { path: 'signup', component: SignupComponent },
-  { path: 'create', component: CreatePostComponent, canActivate: [authGuard] },
-  { path: 'edit/:slug', component: CreatePostComponent, canActivate: [authGuard] },
+  { path: 'create', component: CreatePostComponent, canActivate: [authGuard, roleGuard], data: { roles: ['Admin', 'Editor'] } },
+  { path: 'edit/:slug', component: CreatePostComponent, canActivate: [authGuard, roleGuard], data: { roles: ['Admin', 'Editor'] } },
   { path: 'me', component: MyPostsComponent, canActivate: [authGuard] },
   { path: 'post/:slug', component: PostDetailsComponent },
   { path: 'tech', component: TechPageComponent },

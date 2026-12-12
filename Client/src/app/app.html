@@ -23,7 +23,7 @@
 
     <div class="header-right">
       @if (isLoggedIn()) {
-        <span class="user-peek">{{ username() }}</span>
+        <span class="user-peek">{{ username() }} · {{ role() }}</span>
         <button type="button" class="btn-logout" (click)="logout()">Sign Out</button>
       } @else {
         <a routerLink="/login" class="nav-minimal">Sign In</a>
@@ -39,8 +39,10 @@
   <aside id="app-sidebar" class="sidebar" [class.is-collapsed]="!sidebarOpen()">
     <nav class="nav-group">
       <a routerLink="/" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active-link" (click)="sidebarOpen.set(false)">Home</a>
-      <a routerLink="/create" routerLinkActive="active-link" (click)="sidebarOpen.set(false)">Create Post</a>
       @if (isLoggedIn()) {
+        @if (canWritePosts()) {
+          <a routerLink="/create" routerLinkActive="active-link" (click)="sidebarOpen.set(false)">Create Post</a>
+        }
         <a [routerLink]="personalPageLink" routerLinkActive="active-link" (click)="sidebarOpen.set(false)">My Page</a>
       }
     </nav>

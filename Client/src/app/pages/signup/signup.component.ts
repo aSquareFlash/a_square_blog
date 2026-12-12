@@ -18,6 +18,7 @@ export class SignupComponent {
   protected fullName = '';
   protected username = '';
   protected email = '';
+  protected role: 'Editor' | 'Viewer' = 'Viewer';
   protected password = '';
   protected confirmPassword = '';
   protected readonly error = signal('');
@@ -32,7 +33,8 @@ export class SignupComponent {
       fullName: this.fullName.trim(),
       username: this.username.trim(),
       email: this.email.trim(),
-      password: this.password
+      password: this.password,
+      role: this.role
     };
 
     if (!payload.fullName || !payload.username || !payload.email || !payload.password) {

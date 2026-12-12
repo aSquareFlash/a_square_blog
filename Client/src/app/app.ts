@@ -24,6 +24,8 @@ export class App {
 
   protected readonly isLoggedIn = this.auth.isLoggedIn;
   protected readonly username = this.auth.username;
+  protected readonly role = this.auth.role;
+  protected readonly canWritePosts = () => this.auth.canWritePosts();
   protected readonly sidebarOpen = signal(false);
   protected readonly personalPageLink = '/me';
 

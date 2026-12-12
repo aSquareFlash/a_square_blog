@@ -7,10 +7,12 @@
     <div class="panel intro-panel header-split">
       <div>
         <p class="eyebrow">My Page</p>
-        <h1>{{ username() }}'s posts</h1>
-        <p class="copy">Ei page-e nijer shob post dekhte, open korte, ar edit korte parbe.</p>
+        <h1>{{ canModeratePosts() ? 'Admin moderation' : username() + "'s posts" }}</h1>
+        <p class="copy">{{ canModeratePosts() ? 'Review, edit, or delete any published post.' : 'Ei page-e nijer shob post dekhte, open korte, ar edit korte parbe.' }}</p>
       </div>
-      <a routerLink="/create" class="create-link btn-primary">Write new post</a>
+      @if (role() !== 'Viewer') {
+        <a routerLink="/create" class="create-link btn-primary">Write new post</a>
+      }
     </div>
 
     <div class="panel">
@@ -20,6 +22,9 @@
           <h2>{{ myPosts().length }} posts</h2>
         </div>
       </div>
+      @if (actionError()) {
+        <p class="error-text">{{ actionError() }}</p>
+      }
 
       <div class="post-list">
         @for (post of myPosts(); track post.slug) {
@@ -41,13 +46,18 @@
               <div class="action-row">
                 <a [routerLink]="postLink(post.slug)" class="text-link strong-link">Open</a>
                 <a [routerLink]="editLink(post.slug)" class="text-link strong-link">Edit</a>
+                @if (canModeratePosts()) {
+                  <button type="button" class="text-link strong-link danger-link" [disabled]="deletingPostId() === post.id" (click)="deletePost(post.id)">
+                    {{ deletingPostId() === post.id ? 'Deleting...' : 'Delete' }}
+                  </button>
+                }
               </div>
             </div>
           </article>
         } @empty {
           <div class="empty-state">
             <h3>No posts yet</h3>
-            <p>Tumi ekhono kono post publish koro nai. Create page theke first post add korte paro.</p>
+            <p>{{ canModeratePosts() ? 'No posts are published yet.' : 'Tumi ekhono kono post publish koro nai. Create page theke first post add korte paro.' }}</p>
           </div>
         }
       </div>

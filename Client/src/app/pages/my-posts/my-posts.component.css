@@ -30,6 +30,10 @@ h1, h2, h3 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; marg
 .title-link:hover { color: #fff; text-decoration: none; }
 .strong-link { border: 1px solid rgba(207, 170, 111, 0.4); padding: 6px 16px; border-radius: 8px; transition: all 0.2s; }
 .strong-link:hover { background: rgba(207, 170, 111, 0.1); border-color: #cfaa6f; }
+.danger-link { background: transparent; color: #ff7a7a; cursor: pointer; font: inherit; }
+.danger-link:hover { background: rgba(255, 122, 122, 0.1); border-color: #ff7a7a; }
+.danger-link:disabled { cursor: wait; opacity: 0.6; }
+.error-text { color: #ff7a7a; font-weight: 700; }
 .list-card { 
   display: grid; 
   grid-template-columns: 280px minmax(0,1fr); 

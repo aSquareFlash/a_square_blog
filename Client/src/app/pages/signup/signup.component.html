@@ -16,6 +16,13 @@
         <input type="email" name="email" [(ngModel)]="email" />
       </label>
       <label>
+        <span>Role</span>
+        <select name="role" [(ngModel)]="role">
+          <option value="Viewer">Viewer</option>
+          <option value="Editor">Editor</option>
+        </select>
+      </label>
+      <label>
         <span>Password</span>
         <div class="password-field">
           <input [type]="showPassword() ? 'text' : 'password'" name="password" [(ngModel)]="password" />

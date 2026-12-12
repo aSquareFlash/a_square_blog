@@ -21,6 +21,12 @@ public class AuthService
         var normalizedUsername = request.Username.Trim().ToLowerInvariant();
         var normalizedEmail = request.Email.Trim().ToLowerInvariant();
         var fullName = request.FullName.Trim();
+        var role = AppRoles.Normalize(request.Role);
+
+        if (role == AppRoles.Admin)
+        {
+            return (false, "Admin accounts cannot be created from public registration.", null);
+        }
 
         if (await _userStore.FindByUsernameAsync(normalizedUsername) is not null)
         {
@@ -38,6 +44,7 @@ public class AuthService
             Username = normalizedUsername,
             Email = normalizedEmail,
             FullName = fullName,
+            Role = role,
             PasswordHash = hash,
             PasswordSalt = salt,
             CreatedAtUtc = DateTime.UtcNow
@@ -75,6 +82,7 @@ public class AuthService
             Username = user.Username,
             Email = user.Email,
             FullName = user.FullName,
+            Role = AppRoles.Normalize(user.Role),
             CreatedAtUtc = user.CreatedAtUtc
         };
     }

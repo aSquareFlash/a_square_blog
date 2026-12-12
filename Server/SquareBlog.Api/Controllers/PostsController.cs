@@ -3,6 +3,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SquareBlog.Api.Contracts;
+using SquareBlog.Api.Models;
 using SquareBlog.Api.Services;
 
 namespace SquareBlog.Api.Controllers;
@@ -54,7 +55,7 @@ public class PostsController : ControllerBase
     }
 
     [HttpPost]
-    [Authorize]
+    [Authorize(Policy = "CanWritePosts")]
     public async Task<IActionResult> Create([FromBody] CreatePostRequest request)
     {
         if (!HasRequiredValues(request))
@@ -74,7 +75,7 @@ public class PostsController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    [Authorize]
+    [Authorize(Policy = "CanWritePosts")]
     public async Task<IActionResult> Update(string id, [FromBody] CreatePostRequest request)
     {
         if (!HasRequiredValues(request))
@@ -89,7 +90,7 @@ public class PostsController : ControllerBase
             return Unauthorized();
         }
 
-        var updated = await _repository.UpdateAsync(id, request, author);
+        var updated = await _repository.UpdateAsync(id, request, author, IsAdmin());
         return updated switch
         {
             UpdatePostResult.Updated => NoContent(),
@@ -99,7 +100,7 @@ public class PostsController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    [Authorize]
+    [Authorize(Policy = "CanModeratePosts")]
     public async Task<IActionResult> Delete(string id)
     {
         var author = User.FindFirstValue(ClaimTypes.Name) ?? User.FindFirstValue(JwtRegisteredClaimNames.UniqueName);
@@ -108,7 +109,7 @@ public class PostsController : ControllerBase
             return Unauthorized();
         }
 
-        var deleted = await _repository.DeleteAsync(id, author);
+        var deleted = await _repository.DeleteAsync(id, author, IsAdmin());
         return deleted switch
         {
             DeletePostResult.Deleted => NoContent(),
@@ -125,5 +126,10 @@ public class PostsController : ControllerBase
             && !string.IsNullOrWhiteSpace(request.Content)
             && !string.IsNullOrWhiteSpace(request.Author)
             && Uri.TryCreate(request.CoverImageUrl, UriKind.Absolute, out _);
+    }
+
+    private bool IsAdmin()
+    {
+        return User.IsInRole(AppRoles.Admin);
     }
 }

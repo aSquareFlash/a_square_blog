@@ -15,6 +15,8 @@ public class AppUser
 
     public string FullName { get; set; } = string.Empty;
 
+    public string Role { get; set; } = AppRoles.Viewer;
+
     public string PasswordHash { get; set; } = string.Empty;
 
     public string PasswordSalt { get; set; } = string.Empty;
