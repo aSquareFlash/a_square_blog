@@ -9,21 +9,21 @@
   z-index: 10;
   display: grid;
   place-items: center;
-  padding: 28px 20px;
+  padding: clamp(14px, 3vh, 28px) 16px;
   overflow: hidden;
 }
 
 .login-card {
   background: #14161a;
   border: 1px solid rgba(255,255,255,0.06);
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-  max-width: 520px;
-  max-height: calc(100vh - 116px);
+  width: 100%;
+  max-width: min(440px, 100%);
+  max-height: min(620px, calc(100vh - 96px));
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 36px 40px;
-  width: 100%;
+  padding: clamp(22px, 3vw, 32px);
   scrollbar-width: thin;
   scrollbar-color: rgba(207, 170, 111, 0.4) transparent;
 }
@@ -48,37 +48,37 @@
 
 .eyebrow {
   color: #cfaa6f;
-  font-size: .85rem;
+  font-size: .8rem;
   font-weight: 800;
   letter-spacing: .25em;
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   text-transform: uppercase;
 }
 
-h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 16px; font-size: 2rem; }
+h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 14px; font-size: 1.7rem; }
 
 .copy, .helper-copy {
   color: rgba(255,255,255,0.7);
-  line-height: 1.7;
-  margin: 0 0 24px;
-  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 18px;
+  font-size: 0.9rem;
   font-family: "Trebuchet MS", sans-serif;
 }
 
 .login-form {
   display: grid;
-  gap: 20px;
+  gap: 14px;
 }
 
 .login-form label {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 7px;
 }
 
 .login-form label span {
   color: #aaa;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   font-family: "Trebuchet MS", sans-serif;
 }
@@ -87,11 +87,11 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 
 .login-form select {
   background-color: #1c1f24 !important;
   border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 12px;
+  border-radius: 10px;
   color: #fff !important;
   font-family: "Trebuchet MS", sans-serif;
-  font-size: 1rem;
-  padding: 14px 18px;
+  font-size: 0.95rem;
+  padding: 11px 14px;
   width: 100%;
   transition: all 0.2s;
   color-scheme: dark;
@@ -101,10 +101,10 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 
   appearance: none;
   -webkit-appearance: none;
   cursor: pointer;
-  padding-right: 44px;
+  padding-right: 40px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cfaa6f' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
-  background-position: right 16px center !important;
+  background-position: right 14px center !important;
   background-size: 16px 16px !important;
 }
 
@@ -127,7 +127,7 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 
 }
 
 .password-field input {
-  padding-right: 60px;
+  padding-right: 48px;
 }
 
 .password-toggle {
@@ -142,13 +142,13 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 50px;
+  width: 44px;
   z-index: 5;
 }
 
 .password-toggle svg {
-  height: 20px;
-  width: 20px;
+  height: 18px;
+  width: 18px;
   stroke: currentColor;
   fill: none;
   stroke-width: 2;
@@ -158,14 +158,14 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 
   background: rgba(166,43,43,0.15);
   border-radius: 10px;
   color: #ff8080;
-  padding: 14px;
+  padding: 12px;
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   border: 1px solid rgba(166,43,43,0.3);
 }
 
 .helper-copy {
-  margin: 24px 0 0;
+  margin: 18px 0 0;
   text-align: center;
 }
 
@@ -178,14 +178,14 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 
 .submit-button {
   background: #cfaa6f;
   border: 0;
-  border-radius: 12px;
+  border-radius: 10px;
   color: #000;
   cursor: pointer;
-  font-size: .95rem;
+  font-size: .9rem;
   font-weight: 800;
   letter-spacing: .1em;
-  margin-top: 10px;
-  padding: 18px;
+  margin-top: 6px;
+  padding: 14px;
   width: 100%;
   text-transform: uppercase;
   transition: all 0.2s;
@@ -204,15 +204,4 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; margin: 0 0 
 .submit-button:disabled {
   cursor: wait;
   opacity: .5;
-}
-
-@media (max-width: 600px) {
-  .login-wrap {
-    padding: 16px;
-  }
-
-  .login-card {
-    max-height: calc(100vh - 92px);
-    padding: 28px 22px;
-  }
 }
