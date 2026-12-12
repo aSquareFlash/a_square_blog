@@ -1,6 +1,9 @@
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using MongoDB.Bson;
+using MongoDB.Driver;
 using SquareBlog.Api.Models;
 using SquareBlog.Api.Options;
 using SquareBlog.Api.Services;
@@ -86,7 +89,37 @@ if (!app.Environment.IsDevelopment() && string.IsNullOrWhiteSpace(port))
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/api/health", () => Results.Ok(new { status = "ok", service = "SquareBlog.Api" }));
+app.MapGet("/api/health", async (IOptions<MongoDbOptions> mongoOptions) =>
+{
+    var settings = mongoOptions.Value;
+    var uri = settings.ConnectionString ?? string.Empty;
+    var configSource = uri.Contains("localhost", StringComparison.OrdinalIgnoreCase) || uri.Contains("127.0.0.1")
+        ? "localhost-default"
+        : uri.StartsWith("mongodb+srv://", StringComparison.OrdinalIgnoreCase)
+            ? "atlas-srv"
+            : "custom";
+
+    try
+    {
+        var clientSettings = MongoClientSettings.FromConnectionString(uri);
+        clientSettings.ServerSelectionTimeout = TimeSpan.FromSeconds(5);
+        var client = new MongoClient(clientSettings);
+        await client.GetDatabase(settings.DatabaseName).RunCommandAsync<BsonDocument>(new BsonDocument("ping", 1));
+        return Results.Ok(new { status = "ok", service = "SquareBlog.Api", dbConnected = true, configSource });
+    }
+    catch (Exception ex)
+    {
+        return Results.Ok(new
+        {
+            status = "degraded",
+            service = "SquareBlog.Api",
+            dbConnected = false,
+            configSource,
+            errorType = ex.GetType().Name,
+            error = ex.Message
+        });
+    }
+});
 app.MapControllers();
 
 app.Run();
