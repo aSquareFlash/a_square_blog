@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SquareBlog.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+25a6ade2fa6770e45d3324c9d29063b34f4e6484")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+420df9d85b9af0e1a59d4e3d1d8a3df202c41abc")]
 [assembly: System.Reflection.AssemblyProductAttribute("SquareBlog.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SquareBlog.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

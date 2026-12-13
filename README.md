@@ -8,6 +8,8 @@ ASP.NET Core Web API + Angular frontend blog site with MongoDB.
 
 ## Topics
 - Tech
+- AI
+- Software Development
 - Car
 - Sports
 - Geography

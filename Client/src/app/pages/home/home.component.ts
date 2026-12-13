@@ -76,7 +76,7 @@ export class HomeComponent {
   }
 
   protected categoryLink(category: string): string {
-    return `/${category.toLowerCase()}`;
+    return `/${category.trim().toLowerCase().replace(/\s+/g, '-')}`;
   }
 
   protected postLink(slug: string): string {

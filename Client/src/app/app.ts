@@ -15,6 +15,8 @@ export class App {
 
   protected readonly sectionLinks = [
     { label: 'Tech', path: '/tech' },
+    { label: 'AI', path: '/ai' },
+    { label: 'Software Development', path: '/software-development' },
     { label: 'Car', path: '/car' },
     { label: 'Sports', path: '/sports' },
     { label: 'Geography', path: '/geography' },

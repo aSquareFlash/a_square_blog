@@ -26,7 +26,7 @@ export class CreatePostComponent {
   protected readonly uploadingImage = signal(false);
   protected readonly error = signal('');
   protected readonly message = signal('');
-  protected readonly categoryTabs = ['Tech', 'Car', 'Sports', 'Geography', 'Politics', 'Economy'];
+  protected readonly categoryTabs = ['Tech', 'AI', 'Software Development', 'Car', 'Sports', 'Geography', 'Politics', 'Economy'];
   protected readonly draft: CreateBlogPostRequest = this.createEmptyDraft();
   protected readonly isEditMode = signal(false);
   protected readonly editingPost = signal<BlogPost | null>(null);

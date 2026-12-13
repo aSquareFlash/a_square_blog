@@ -25,6 +25,8 @@ public class BlogRepository
     private static readonly string[] Categories =
     [
         "Tech",
+        "AI",
+        "Software Development",
         "Car",
         "Sports",
         "Geography",

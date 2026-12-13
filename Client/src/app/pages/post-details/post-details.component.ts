@@ -67,7 +67,7 @@ export class PostDetailsComponent {
   }
 
   protected categoryLink(category: string): string {
-    return `/${category.toLowerCase()}`;
+    return `/${category.trim().toLowerCase().replace(/\s+/g, '-')}`;
   }
 
   private trackView(slug: string): void {
