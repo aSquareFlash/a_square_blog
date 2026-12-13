@@ -19,7 +19,8 @@ h1 { color: #fff; font-family: "Palatino Linotype", Georgia, serif; font-size: 2
 
 .copy { color: rgba(255,255,255,0.7); line-height: 1.7; margin: 0 0 32px; font-size: 1.05rem; }
 
-.create-form, .create-form label, .upload-field { display: grid; gap: 12px; }
+.create-form, .create-form { display: grid; gap: 20px; }
+.create-form label, .upload-field { display: grid; gap: 8px; }
 
 .create-form label, .upload-field { color: #aaa; font-weight: 600; font-size: 0.9rem; }
 
